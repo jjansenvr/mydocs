@@ -1,0 +1,753 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>FSC voor dummies</title>
+<style>
+:root{
+  --vng-blauw:#143462;
+  --vng-cyaan:#00A1E5;
+  --vng-wit:#FFFFFF;
+  --vng-grijs:#706F6F;
+  --vng-lichtgrijs:#D9D9D9;
+  --vng-groen:#A6B103;
+  --vng-rood:#E63B44;
+  --vng-font:Arial,"Helvetica Neue",Helvetica,sans-serif;
+  --r-groot:96px; --r-klein:16px;
+  --lijn:#E0E0E0;
+  color-scheme:light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+html{scroll-padding-top:calc(64px + env(safe-area-inset-top,0px));scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--vng-wit);color:var(--vng-blauw);font-family:var(--vng-font);font-size:1.0625rem;line-height:1.5}
+a{color:var(--vng-blauw);text-decoration:underline}
+a:hover{color:var(--vng-cyaan)}
+button{font-family:inherit}
+:focus-visible{outline:3px solid var(--vng-cyaan);outline-offset:3px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 4%}
+
+/* Hero */
+.hero{position:relative;padding:88px 0 48px;background:linear-gradient(90deg,var(--vng-wit) 0 50%,var(--vng-cyaan) 50% 100%)}
+.logo{position:absolute;top:20px;left:4%;padding:4px 16px;border:3px solid var(--vng-cyaan);border-radius:0 var(--r-klein) 0 var(--r-klein);font-weight:700;font-size:1.25rem;letter-spacing:.04em;background:var(--vng-wit)}
+.hero-card{position:relative;margin:0 4%;padding:56px 48px;background:var(--vng-blauw);color:#fff;border-radius:var(--r-klein) var(--r-groot) 0 var(--r-groot)}
+.hero-card::before{content:"";position:absolute;inset:16px;border:2px solid var(--vng-cyaan);border-radius:8px 80px 0 80px;pointer-events:none}
+.hero-pre{font-size:1.75rem;margin:0}
+.hero h1{font-size:2.5rem;font-weight:700;line-height:1.15;margin:.2em 0 .6em}
+.hero-lead{font-size:1.15rem;max-width:44ch;margin:0 0 2em}
+.hero-meta{display:flex;gap:48px;flex-wrap:wrap;font-size:1.1rem}
+
+/* Navigatie */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--vng-wit);border-bottom:3px solid var(--vng-cyaan)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--vng-wit)}
+body{background:var(--vng-wit);color:var(--vng-blauw)}
+.nav ul{display:flex;gap:4px;margin:0;padding:0 4%;list-style:none;overflow-x:auto;max-width:1100px;margin:0 auto}
+.nav a{display:block;padding:14px 14px;text-decoration:none;font-size:.95rem;white-space:nowrap;border-bottom:3px solid transparent;margin-bottom:-3px}
+.nav a:hover,.nav a.act{border-bottom-color:var(--vng-blauw);color:var(--vng-blauw);font-weight:700}
+
+/* Typografie */
+h2{font-size:2rem;font-weight:400;line-height:1.1;margin:0 0 .5em}
+h3{font-size:1.15rem;font-weight:700;margin:1.4em 0 .4em}
+p{margin:.6em 0;max-width:70ch}
+section{padding:56px 0 8px}
+.kicker{font-size:.95rem;font-weight:700;margin:0 0 .3em;letter-spacing:.02em}
+.bron{font-size:.85rem;color:var(--vng-grijs)}
+
+/* Knoppen */
+.btn{background:var(--vng-blauw);color:#fff;border:2px solid var(--vng-blauw);border-radius:0 var(--r-klein) 0 var(--r-klein);padding:10px 20px;font-size:1rem;cursor:pointer}
+.btn:hover:not(:disabled){background:var(--vng-cyaan);border-color:var(--vng-cyaan);color:var(--vng-blauw)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn.sec{background:var(--vng-wit);color:var(--vng-blauw)}
+.btn.sec:hover:not(:disabled){background:var(--vng-lichtgrijs);border-color:var(--vng-blauw);color:var(--vng-blauw)}
+
+/* Kaarten */
+.kaarten{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;margin:1.2em 0}
+.kaart{background:var(--vng-wit);border:2px solid var(--vng-cyaan);border-radius:0 var(--r-klein) var(--r-klein) 48px;padding:20px 24px}
+.kaart h3{margin:0 0 .4em}
+.kaart p{margin:.3em 0}
+.kaart.donker{background:var(--vng-blauw);border-color:var(--vng-blauw);color:#fff}
+.kaart.donker h3{color:#fff}
+.flip{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.flip .tech{display:none;border-top:2px solid var(--vng-cyaan);padding-top:.5em;font-size:.95rem}
+.flip.open .tech{display:block}
+.flip.open .plain{display:none}
+.flip .btn{padding:6px 14px;font-size:.9rem}
+
+/* Hoofdstukblok */
+.chapter{margin:56px 0 0;padding:36px 0;background:linear-gradient(90deg,var(--vng-wit) 0 70%,var(--vng-cyaan) 70% 100%)}
+.chapter-card{position:relative;margin:0 0 0 4%;width:80%;padding:36px 48px;background:var(--vng-blauw);color:#fff;border-radius:var(--r-groot) 24px 0 var(--r-groot)}
+.chapter-card::before{content:"";position:absolute;inset:12px;border:2px solid var(--vng-cyaan);border-radius:80px 12px 0 80px;pointer-events:none}
+.chapter-card h2{margin:0;color:#fff}
+.chapter-card p{margin:.5em 0 0}
+
+/* SVG */
+.scroll{overflow-x:auto}
+svg.sq,svg.map{display:block;width:100%;height:auto;font-family:var(--vng-font)}
+svg.sq{min-width:640px}
+svg.map{min-width:560px}
+.lv{stroke:var(--vng-lichtgrijs);stroke-width:1.5;stroke-dasharray:4 4;fill:none}
+.ar{stroke:var(--vng-blauw);stroke-width:1.75;fill:none}
+.ar.r{stroke-dasharray:6 4}
+.mk{fill:var(--vng-blauw)}
+.mkc{fill:var(--vng-cyaan)}
+.hd{stroke-width:2}
+.hd.a,.bx.a{fill:var(--vng-wit);stroke:var(--vng-cyaan)}
+.hd.b,.bx.b{fill:var(--vng-blauw);stroke:var(--vng-blauw)}
+.hd.n,.bx.n{fill:var(--vng-lichtgrijs);stroke:var(--vng-lichtgrijs)}
+.nm{font-size:14px;font-weight:700;fill:var(--vng-blauw);text-anchor:middle}
+.sb{font-size:12px;fill:var(--vng-blauw);text-anchor:middle}
+.w{fill:var(--vng-wit)}
+.lb{font-size:12.5px;fill:var(--vng-blauw);text-anchor:middle;paint-order:stroke;stroke:var(--vng-wit);stroke-width:5px;stroke-linejoin:round}
+.nt{fill:var(--vng-wit);stroke:var(--vng-cyaan);stroke-width:2}
+.nl{font-size:12.5px;fill:var(--vng-blauw);text-anchor:middle}
+.st{transition:opacity .3s}
+.st.future{opacity:.15}
+.st.cur .ar{stroke:var(--vng-cyaan);stroke-width:3.5}
+.st.cur .lb{font-weight:700}
+.st.cur .nt{stroke-width:4;animation:puls .7s ease-out}
+.dot{fill:var(--vng-cyaan);stroke:var(--vng-blauw);stroke-width:2;opacity:0}
+@keyframes puls{0%{transform:scale(.9)}60%{transform:scale(1.04)}100%{transform:scale(1)}}
+.st .nt{transform-box:fill-box;transform-origin:center}
+
+/* Kaart-kaart */
+.hot{cursor:pointer}
+.hot .bx{stroke-width:2.5}
+.hot:hover .bx,.hot.sel .bx{stroke:var(--vng-cyaan);stroke-width:5}
+.hot.b:hover .bx,.hot.b.sel .bx{stroke:var(--vng-cyaan)}
+.hot:focus{outline:none}
+.hot:focus-visible .bx{stroke:var(--vng-cyaan);stroke-width:5}
+.chip{fill:var(--vng-wit);stroke:var(--vng-cyaan);stroke-width:2}
+.hot.sel .chip,.hot:hover .chip{fill:var(--vng-cyaan)}
+.grp{fill:none;stroke:var(--vng-cyaan);stroke-width:2;stroke-dasharray:8 6}
+.peer{fill:none;stroke-width:2}
+.tl{font-size:13px;font-weight:700;fill:var(--vng-blauw)}
+.tube{fill:rgba(0,161,229,.2);stroke:var(--vng-cyaan);stroke-width:2}
+.tubelb{font-size:11.5px;font-weight:700;fill:var(--vng-blauw);text-anchor:middle}
+
+/* Player */
+.player{display:grid;gap:24px;margin:1.5em 0;grid-template-columns:1fr}
+@media (min-width:960px){.player{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);align-items:start}.panel{position:sticky;top:84px}}
+.panel{background:var(--vng-wit);border:2px solid var(--vng-cyaan);border-radius:0 var(--r-klein) var(--r-klein) 48px;padding:22px 26px}
+.panel .count{font-size:.9rem;font-weight:700;margin:0}
+.panel h3{margin:.2em 0 .4em;font-size:1.3rem}
+.panel .tech{border-top:2px solid var(--vng-cyaan);margin-top:1em;padding-top:.7em;font-size:.95rem}
+.panel .outro{background:var(--vng-blauw);color:#fff;border-radius:0 var(--r-klein) 0 var(--r-klein);padding:12px 16px;margin-top:1em;font-size:.95rem}
+.ctrl{display:flex;gap:10px;flex-wrap:wrap}
+.panel .ctrl{flex-wrap:nowrap;gap:6px}
+.panel .ctrl .btn{flex:1 1 auto;padding:8px 6px;font-size:.88rem;white-space:nowrap}
+@media (max-width:420px){.panel .ctrl{flex-wrap:wrap}.panel .ctrl .btn{padding:8px 14px}}
+.dots{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+.panel .txt{margin-top:18px;padding-top:6px;border-top:2px solid var(--vng-lichtgrijs)}
+.dots button{width:30px;height:30px;border-radius:50%;border:2px solid var(--vng-blauw);background:var(--vng-wit);color:var(--vng-blauw);font-size:.8rem;cursor:pointer;padding:0}
+.dots button.done{background:var(--vng-lichtgrijs)}
+.dots button.cur{background:var(--vng-blauw);color:#fff}
+
+/* Detailkaart */
+.detail{margin-top:1em;background:var(--vng-wit);border:2px solid var(--vng-cyaan);border-radius:0 var(--r-klein) var(--r-klein) 48px;padding:20px 26px;min-height:150px}
+.detail h3{margin:0 0 .3em;font-size:1.3rem}
+.detail .tech{border-top:2px solid var(--vng-cyaan);margin-top:.8em;padding-top:.6em;font-size:.95rem}
+.hint{font-size:.95rem;margin:.4em 0}
+
+/* Simulator */
+.sim{display:grid;gap:24px;grid-template-columns:1fr;margin-top:1em}
+@media (min-width:860px){.sim{grid-template-columns:1fr 1fr}}
+.sw{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--lijn)}
+.sw input{position:absolute;opacity:0;width:0;height:0}
+.sw label{display:flex;gap:14px;align-items:flex-start;cursor:pointer}
+.sw .tg{flex:0 0 52px;height:28px;border:2px solid var(--vng-blauw);border-radius:0 14px 0 14px;background:var(--vng-wit);position:relative;margin-top:2px}
+.sw .tg::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;background:var(--vng-blauw);border-radius:0 8px 0 8px;transition:transform .2s}
+.sw input:checked + label .tg{background:var(--vng-cyaan)}
+.sw input:checked + label .tg::after{transform:translateX(24px)}
+.sw input:focus-visible + label .tg{outline:3px solid var(--vng-cyaan);outline-offset:3px}
+.sw small{display:block;font-size:.9rem}
+.layers{display:grid;gap:10px}
+.lay{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 16px;border:2px solid var(--vng-blauw);border-radius:0 var(--r-klein) 0 var(--r-klein)}
+.lay b{font-size:1rem}
+.lay .tag{font-size:.9rem;font-weight:700;padding:3px 12px;border-radius:0 10px 0 10px;white-space:nowrap}
+.lay.ok{background:var(--vng-blauw);color:#fff}
+.lay.ok .tag{background:var(--vng-wit);color:var(--vng-blauw)}
+.lay.stop{background:var(--vng-rood);border-color:var(--vng-rood);color:#fff}
+.lay.stop .tag{background:var(--vng-wit);color:var(--vng-blauw)}
+.lay.skip{background:var(--vng-lichtgrijs);border-color:var(--vng-lichtgrijs)}
+.lay.skip .tag{background:var(--vng-wit);color:var(--vng-blauw)}
+.uitkomst{margin-top:14px;padding:16px 20px;border-left:6px solid var(--vng-cyaan);background:var(--vng-wit);border-top:1px solid var(--lijn);border-bottom:1px solid var(--lijn);border-right:1px solid var(--lijn)}
+
+/* Delegatie */
+.seg{display:flex;gap:0;flex-wrap:wrap;margin:1em 0}
+.seg button{background:var(--vng-wit);color:var(--vng-blauw);border:2px solid var(--vng-blauw);padding:10px 18px;font-size:1rem;cursor:pointer}
+.seg button:first-child{border-radius:0 0 0 var(--r-klein)}
+.seg button:last-child{border-radius:0 var(--r-klein) 0 0;border-left:0}
+.seg button[aria-pressed="true"]{background:var(--vng-blauw);color:#fff}
+.parties{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin:1em 0}
+.party{border:2px solid var(--vng-blauw);border-radius:0 var(--r-klein) var(--r-klein) 48px;padding:18px 22px;display:flex;flex-direction:column;gap:8px}
+.party h3{margin:0}
+.party p{margin:0;font-size:.95rem}
+.party .stat{font-weight:700}
+.party .btn{margin-top:auto;align-self:flex-start}
+.party .stat{margin-bottom:6px}
+.party.ok{background:var(--vng-blauw);color:#fff}
+.party.ok h3{color:#fff}
+.party.ok .btn{background:var(--vng-wit);color:var(--vng-blauw);border-color:var(--vng-wit)}
+.geldig{padding:16px 20px;border-left:6px solid var(--vng-cyaan);border:1px solid var(--lijn);border-left:6px solid var(--vng-cyaan)}
+.geldig.ja{background:var(--vng-blauw);color:#fff;border-color:var(--vng-blauw);border-left-color:var(--vng-cyaan)}
+
+/* Quiz */
+.q{border:0;padding:0;margin:0 0 28px}
+.q legend{font-weight:700;padding:0;margin-bottom:.5em}
+.q label{display:block;padding:10px 14px;border:2px solid var(--vng-lijn,#E0E0E0);border:2px solid var(--lijn);border-radius:0 var(--r-klein) 0 var(--r-klein);margin:8px 0;cursor:pointer}
+.q label:hover{border-color:var(--vng-cyaan)}
+.q input{margin-right:10px;accent-color:var(--vng-blauw)}
+.q label.goed{background:var(--vng-blauw);color:#fff;border-color:var(--vng-blauw)}
+.q label.fout{border-color:var(--vng-rood);border-width:3px}
+.q .uitleg{display:none;font-size:.95rem;margin:.4em 0 0;padding-left:14px;border-left:4px solid var(--vng-cyaan)}
+.q.klaar .uitleg{display:block}
+.score{font-size:1.4rem;font-weight:700;margin:1em 0}
+
+/* Woordenlijst */
+details{border-bottom:1px solid var(--lijn);padding:12px 0;max-width:80ch}
+summary{cursor:pointer;font-weight:700}
+details p{margin:.5em 0 0}
+
+/* Afsluiting */
+.eind{margin-top:72px;border-bottom:24px solid var(--vng-cyaan)}
+.meer{position:relative;margin:0 0 56px;padding:44px 56px;background:var(--vng-blauw);color:#fff;border-radius:var(--r-groot) 24px 0 var(--r-groot)}
+.meer::before{content:"";position:absolute;inset:12px;border:2px solid var(--vng-cyaan);border-radius:80px 12px 0 80px;pointer-events:none}
+.meer h2{color:#fff}
+.meer a{color:#fff}
+.meer a:hover{color:var(--vng-cyaan)}
+.meer ul{padding-left:1.1em}
+
+@media (max-width:720px){
+  :root{--r-groot:48px}
+  .hero{background:var(--vng-wit);border-top:24px solid var(--vng-cyaan);padding:80px 0 32px}
+  .hero-card{padding:40px 24px}
+  .hero-card::before,.chapter-card::before,.meer::before{border-radius:8px 40px 0 40px}
+  .hero h1{font-size:1.8rem}
+  .hero-pre{font-size:1.25rem}
+  .hero-meta{gap:16px}
+  .chapter{background:var(--vng-wit);border-top:24px solid var(--vng-cyaan)}
+  .chapter-card{width:92%;padding:32px 24px}
+  .meer{padding:32px 24px}
+  .kaart,.detail,.panel,.party{border-radius:0 var(--r-klein) var(--r-klein) 24px}
+  h2{font-size:1.6rem}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{animation:none!important;transition:none!important}
+}
+</style>
+<header class="hero">
+  <div class="logo">VNG</div>
+  <div class="hero-card">
+    <p class="hero-pre">Interactieve uitleg</p>
+    <h1>FSC voor dummies</h1>
+    <p class="hero-lead">Zo koppelen organisaties veilig hun API’s aan elkaar, zonder dat je er verstand van hoeft te hebben. Klik, speel de flows af en test jezelf.</p>
+    <div class="hero-meta"><span>Federatieve Service Connectiviteit</span><span>Common Ground</span></div>
+  </div>
+</header>
+
+<nav class="nav" aria-label="Onderdelen van deze pagina">
+  <ul>
+    <li><a href="#idee">1 Het idee</a></li>
+    <li><a href="#onderdelen">2 De onderdelen</a></li>
+    <li><a href="#inrichten">3 Inrichten</a></li>
+    <li><a href="#gebruiken">4 Gebruiken</a></li>
+    <li><a href="#gebruikers">5 Gebruikers</a></li>
+    <li><a href="#delegatie">6 Delegatie</a></li>
+    <li><a href="#quiz">7 Quiz</a></li>
+    <li><a href="#woorden">8 Woordenlijst</a></li>
+  </ul>
+</nav>
+
+<main class="wrap">
+
+<section id="idee">
+  <p class="kicker">1 Het idee</p>
+  <h2>Een tunnelfabriek voor API’s</h2>
+  <p>Organisaties willen gegevens uitwisselen via API’s. Maar hoe weet je zeker dat de ander is wie hij zegt te zijn, dat niemand meeluistert en dat alleen toegestane partijen binnenkomen? FSC is een set afspraken die dat voor je regelt. Zie het als een fabriek die beveiligde tunnels bouwt, met vergunningen en paspoorten.</p>
+  <p class="hint">Klik op een kaart om te wisselen tussen gewone taal en de technische term.</p>
+  <div class="kaarten">
+    <div class="kaart flip" data-flip>
+      <h3>De tunnel</h3>
+      <p class="plain">Een afgesloten verbinding waar niemand in kan meekijken. En aan beide kanten laten de partijen eerst hun paspoort zien.</p>
+      <p class="tech">mTLS: versleuteld verkeer waarbij beide kanten elkaar met certificaten verifiëren.</p>
+      <button class="btn sec" type="button" aria-expanded="false">Toon technische term</button>
+    </div>
+    <div class="kaart flip" data-flip>
+      <h3>De vergunning</h3>
+      <p class="plain">Een ondertekend contract: wie mag welke API gebruiken? Zonder vergunning kom je er niet door.</p>
+      <p class="tech">Contract met Grants, ondertekend door alle betrokken Peers. Op basis daarvan geeft de Manager een access token uit.</p>
+      <button class="btn sec" type="button" aria-expanded="false">Toon technische term</button>
+    </div>
+    <div class="kaart flip" data-flip>
+      <h3>Het paspoort</h3>
+      <p class="plain">Elke organisatie heeft een digitaal paspoort van een uitgever die iedereen in de club vertrouwt.</p>
+      <p class="tech">X.509-certificaat van een CA die in de Trust Anchor van de Group staat.</p>
+      <button class="btn sec" type="button" aria-expanded="false">Toon technische term</button>
+    </div>
+  </div>
+  <div class="kaart donker">
+    <h3>Wat FSC niet doet</h3>
+    <p>Het weet niet wie de eindgebruiker is en niet wat die persoon mag zien. Het beveiligt ook niet het stukje tussen de poortwachter en de API zelf, en het bepaalt niet hoe de API eruitziet. Daar komen we in stap 5 op terug.</p>
+  </div>
+</section>
+
+<section id="onderdelen">
+  <p class="kicker">2 De onderdelen</p>
+  <h2>Wie doet wat in de fabriek?</h2>
+  <p>Links zit de organisatie die een API wil gebruiken (de afnemer), rechts de organisatie die hem aanbiedt (de aanbieder). Klik op een onderdeel voor uitleg.</p>
+  <div class="scroll">
+  <svg class="map" viewBox="0 0 760 580" role="group" aria-label="Plaatje van de FSC-onderdelen. Alle onderdelen zijn klikbaar.">
+    <defs><marker id="mp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="mk" d="M0 0L10 5L0 10z"/></marker></defs>
+    <rect class="grp" x="8" y="8" width="744" height="564" rx="24"/>
+    <rect class="peer" x="40" y="160" width="290" height="320" rx="16" style="stroke:var(--vng-cyaan)"/>
+    <rect class="peer" x="430" y="160" width="290" height="320" rx="16" style="stroke:var(--vng-blauw)"/>
+
+    <g class="hot" tabindex="0" role="button" aria-label="Group" data-k="group"><rect class="chip" x="24" y="22" width="150" height="30" rx="15"/><text class="tl" x="99" y="42" text-anchor="middle">Group</text></g>
+    <g class="hot" tabindex="0" role="button" aria-label="Peer A, de afnemer" data-k="peer"><rect class="chip" x="56" y="172" width="150" height="28" rx="14"/><text class="tl" x="131" y="191" text-anchor="middle">Peer A: afnemer</text></g>
+    <g class="hot" tabindex="0" role="button" aria-label="Peer B, de aanbieder" data-k="peer"><rect class="chip" x="564" y="172" width="140" height="28" rx="14"/><text class="tl" x="634" y="191" text-anchor="middle">Peer B: aanbieder</text></g>
+
+    <g class="hot" tabindex="0" role="button" aria-label="Directory" data-k="directory"><rect class="bx n" x="290" y="62" width="180" height="56" rx="10"/><text class="nm" x="380" y="86">Directory</text><text class="sb" x="380" y="105">vindplaats van de Group</text></g>
+
+    <g class="hot" tabindex="0" role="button" aria-label="Manager van de afnemer" data-k="manager"><rect class="bx a" x="70" y="214" width="230" height="56" rx="10"/><text class="nm" x="185" y="238">Manager</text><text class="sb" x="185" y="257">contracten en tokens</text></g>
+    <g class="hot b" tabindex="0" role="button" aria-label="Manager van de aanbieder" data-k="manager"><rect class="bx b" x="460" y="214" width="230" height="56" rx="10"/><text class="nm w" x="575" y="238">Manager</text><text class="sb w" x="575" y="257">contracten en tokens</text></g>
+
+    <g class="hot" tabindex="0" role="button" aria-label="Outway" data-k="outway"><rect class="bx a" x="70" y="300" width="230" height="56" rx="10"/><text class="nm" x="185" y="324">Outway</text><text class="sb" x="185" y="343">uitgaande tunnelingang</text></g>
+    <g class="hot b" tabindex="0" role="button" aria-label="Inway" data-k="inway"><rect class="bx b" x="460" y="300" width="230" height="56" rx="10"/><text class="nm w" x="575" y="324">Inway</text><text class="sb w" x="575" y="343">poortwachter</text></g>
+
+    <g class="hot" tabindex="0" role="button" aria-label="Client, de applicatie" data-k="client"><rect class="bx n" x="70" y="394" width="230" height="56" rx="10"/><text class="nm" x="185" y="418">Applicatie</text><text class="sb" x="185" y="437">wil de API gebruiken</text></g>
+    <g class="hot" tabindex="0" role="button" aria-label="Service, de API" data-k="service"><rect class="bx n" x="460" y="394" width="230" height="56" rx="10"/><text class="nm" x="575" y="418">Service (de API)</text><text class="sb" x="575" y="437">hier zit de data</text></g>
+
+    <g class="hot" tabindex="0" role="button" aria-label="Transaction Log, het logboek" data-k="log"><rect class="bx n" x="290" y="502" width="180" height="50" rx="10" style="stroke-dasharray:5 4"/><text class="nm" x="380" y="524">Transaction log</text><text class="sb" x="380" y="542">het logboek</text></g>
+
+    <line class="ar" x1="185" y1="214" x2="324" y2="120" marker-start="url(#mp)" marker-end="url(#mp)"/>
+    <line class="ar" x1="575" y1="214" x2="436" y2="120" marker-start="url(#mp)" marker-end="url(#mp)"/>
+    <line class="ar" x1="304" y1="242" x2="456" y2="242" marker-start="url(#mp)" marker-end="url(#mp)"/>
+    <text class="lb" x="380" y="234">contract</text>
+    <g class="hot" tabindex="0" role="button" aria-label="De tunnel tussen Outway en Inway" data-k="tunnel"><rect class="bx tube" x="302" y="304" width="156" height="46" rx="23"/><text class="tubelb" x="380" y="345">tunnel (mTLS)</text></g>
+    <line class="ar" x1="304" y1="328" x2="456" y2="328" marker-end="url(#mp)"/>
+    <text class="lb" x="380" y="320">verzoek + token</text>
+    <line class="ar" x1="185" y1="392" x2="185" y2="360" marker-end="url(#mp)"/>
+    <line class="ar" x1="575" y1="360" x2="575" y2="392" marker-end="url(#mp)"/>
+    <line class="lv" x1="185" y1="480" x2="290" y2="520"/>
+    <line class="lv" x1="575" y1="480" x2="470" y2="520"/>
+  </svg>
+  </div>
+  <div class="detail" id="detail" aria-live="polite">
+    <h3>Kies een onderdeel</h3>
+    <p>Klik op een van de vlakken in het plaatje. Je ziet dan eerst uitleg in gewone taal en daaronder de technische versie.</p>
+  </div>
+</section>
+
+<section id="inrichten">
+  <p class="kicker">3 Inrichten</p>
+  <h2>Eerst afspraken maken</h2>
+  <p>Voordat er data stroomt, moeten twee dingen gebeuren: de aanbieder zet zijn API in de etalage, en de afnemer sluit een contract. Dat doe je maar één keer per koppeling. Speel het hieronder stap voor stap af.</p>
+  <div class="player" id="pl-inrichten"></div>
+</section>
+
+<section id="gebruiken">
+  <p class="kicker">4 Gebruiken</p>
+  <h2>Wat gebeurt er bij één verzoek?</h2>
+  <p>De koppeling is ingericht. Nu stuurt een applicatie een verzoek. Dit gebeurt bij elk verzoek opnieuw, binnen een fractie van een seconde.</p>
+  <p class="hint">De cyaan getinte buis in het plaatje is de tunnel: de beveiligde verbinding tussen de Outway en de Inway. Alleen in die buis reist het verzoek over het netwerk tussen de twee organisaties, zonder dat iemand kan meekijken.</p>
+  <div class="player" id="pl-gebruiken"></div>
+</section>
+
+</main>
+
+<div class="chapter">
+  <div class="chapter-card">
+    <h2>Gebruikers erbij</h2>
+    <p>FSC kent organisaties. Maar wie is de persoon erachter?</p>
+  </div>
+</div>
+
+<main class="wrap">
+
+<section id="gebruikers">
+  <p class="kicker">5 Gebruikers</p>
+  <h2>FSC doet de organisatie, jij doet de rest</h2>
+  <p>Een gemeente die een API aanroept is nog niet hetzelfde als een medewerker die een dossier mag inzien. Voor zero trust leg je daarom twee extra lagen bovenop FSC. Probeer het uit: zet de schakelaars om en kijk waar het verzoek strandt.</p>
+  <div class="sim">
+    <div>
+      <div class="sw"><input type="checkbox" id="s1" checked><label for="s1"><span class="tg"></span><span><b>Er is een geldig FSC-contract</b><small>De organisatie mag deze API aanroepen.</small></span></label></div>
+      <div class="sw"><input type="checkbox" id="s2" checked><label for="s2"><span class="tg"></span><span><b>De gebruiker is ingelogd</b><small>Er is een geldig gebruikerstoken voor de aanbieder.</small></span></label></div>
+      <div class="sw"><input type="checkbox" id="s3" checked><label for="s3"><span class="tg"></span><span><b>De gebruiker heeft een reden om dit dossier te zien</b><small>Need-to-know: er is een relatie met het dossier en een doel.</small></span></label></div>
+    </div>
+    <div>
+      <div class="layers" aria-live="polite">
+        <div class="lay" id="l1"><b>Laag 1: Organisatie (FSC)</b><span class="tag"></span></div>
+        <div class="lay" id="l2"><b>Laag 2: Identiteit (OpenID Connect)</b><span class="tag"></span></div>
+        <div class="lay" id="l3"><b>Laag 3: Autorisatie (PDP, AuthZEN)</b><span class="tag"></span></div>
+      </div>
+      <div class="uitkomst" id="uitkomst"></div>
+    </div>
+  </div>
+  <h3>Zo loopt het met een gebruiker erbij</h3>
+  <p>De medewerker logt in via Keycloak, dat doorverwijst naar het IAM van de gemeente. De aanbieder krijgt twee bewijzen mee: een voor de organisatie en een voor de persoon.</p>
+  <div class="player" id="pl-gebruikers"></div>
+  <div class="kaarten">
+    <div class="kaart"><h3>Bovengrens uit het contract</h3><p>In het contract kun je vastleggen wat een organisatie maximaal mag, bijvoorbeeld voor welke doelen.</p></div>
+    <div class="kaart"><h3>Relatie met het dossier</h3><p>De PDP kijkt in de registratie of de medewerker echt iets met dit dossier te maken heeft. Een functie alleen is te grof.</p></div>
+    <div class="kaart"><h3>Vastleggen</h3><p>De beslissing komt in het Logboek Dataverwerkingen. Dat is iets anders dan de FSC-logboeken.</p></div>
+  </div>
+  <div class="kaart donker">
+    <h3>Niet doen</h3>
+    <p>Gebruikersrechten in contracten leggen, gebruikers-ID’s in het FSC-token stoppen, of delegatie gebruiken voor personen. Delegatie is voor organisaties.</p>
+  </div>
+</section>
+
+<section id="delegatie">
+  <p class="kicker">6 Delegatie</p>
+  <h2>Namens een ander handelen</h2>
+  <p>Soms doet een organisatie iets namens een andere, bijvoorbeeld een leverancier namens een gemeente. De organisatie die toestemming geeft heet Delegator, de organisatie die namens haar handelt Delegatee. Kies een situatie en laat iedereen tekenen.</p>
+  <div class="seg" role="group" aria-label="Kies een situatie">
+    <button type="button" id="dm-verbinden" aria-pressed="true">Gedelegeerd verbinden</button>
+    <button type="button" id="dm-publiceren" aria-pressed="false">Gedelegeerd publiceren</button>
+  </div>
+  <p id="dg-analogie"></p>
+  <div class="parties" id="parties"></div>
+  <div class="geldig" id="geldig" aria-live="polite"></div>
+  <p class="bron" id="dg-token"></p>
+  <button class="btn sec" type="button" id="dg-reset">Opnieuw beginnen</button>
+</section>
+
+<section id="quiz">
+  <p class="kicker">7 Quiz</p>
+  <h2>Snap je het al?</h2>
+  <form id="quizform"></form>
+  <div class="ctrl"><button class="btn" type="button" id="qcheck">Controleer mijn antwoorden</button><button class="btn sec" type="button" id="qreset">Opnieuw</button></div>
+  <p class="score" id="qscore" aria-live="polite"></p>
+</section>
+
+<section id="woorden">
+  <p class="kicker">8 Woordenlijst</p>
+  <h2>Termen in gewone taal</h2>
+  <details><summary>API</summary><p>Een digitaal loket waar een applicatie gegevens kan opvragen of versturen.</p></details>
+  <details><summary>Afnemer en aanbieder</summary><p>De afnemer gebruikt een API, de aanbieder biedt hem aan. Een organisatie kan beide zijn.</p></details>
+  <details><summary>Certificaat en CA</summary><p>Een digitaal paspoort en de uitgever ervan (Certificate Authority).</p></details>
+  <details><summary>Trust Anchor</summary><p>De uitgever(s) van paspoorten die alle deelnemers in de Group vertrouwen.</p></details>
+  <details><summary>mTLS</summary><p>Een beveiligde verbinding waarbij beide kanten elkaar met een certificaat controleren.</p></details>
+  <details><summary>Grant</summary><p>Eén regel in een contract, bijvoorbeeld: deze organisatie mag deze API gebruiken.</p></details>
+  <details><summary>Token</summary><p>Een tijdelijk toegangsbewijs dat de Manager uitgeeft op basis van het contract.</p></details>
+  <details><summary>PEP en PDP</summary><p>De PEP (Policy Enforcement Point) voert een beslissing uit, de PDP (Policy Decision Point) neemt hem. Samen vormen ze de autorisatie van de gebruiker.</p></details>
+  <details><summary>OpenID Connect (OIDC)</summary><p>De standaard waarmee een gebruiker inlogt en een bewijs van zijn identiteit krijgt.</p></details>
+  <details><summary>IAM en Keycloak</summary><p>IAM beheert wie je bent en hoe je inlogt. Keycloak is de inlogvoorziening van het platform, die kan doorverwijzen naar het IAM van een gemeente.</p></details>
+  <details><summary>Normatief</summary><p>Voorschrijvend: wat erin staat moet je volgen om aan de standaard te voldoen.</p></details>
+</section>
+
+</main>
+
+<footer class="eind">
+  <div class="wrap">
+    <div class="meer">
+      <h2>Meer weten?</h2>
+      <ul>
+        <li><a href="https://fsc-standaard.nl/">FSC-standaard: introductie en uitleg</a></li>
+        <li><a href="https://gitdocumentatie.logius.nl/publicatie/fsc/core/2.0.0/">FSC Core 2.0.0 (de standaard zelf)</a></li>
+        <li><a href="https://www.logius.nl/onze-dienstverlening/gegevensuitwisseling/digikoppeling/digikoppeling-releases-en-updates/digikoppeling-release-21-april-2026">Logius: Digikoppeling release 21 april 2026</a></li>
+      </ul>
+      <p>Vereenvoudigde uitleg. De standaard is leidend. De onderdelen over gebruikers zijn adviezen op basis van algemene praktijk en geen onderdeel van FSC.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+"use strict";
+var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function $(s,r){return (r||document).querySelector(s)}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+function esc(t){return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+
+/* ---------- Flip-kaarten ---------- */
+$$("[data-flip]").forEach(function(c){
+  var b=$("button",c);
+  b.addEventListener("click",function(){
+    var open=c.classList.toggle("open");
+    b.setAttribute("aria-expanded",open?"true":"false");
+    b.textContent=open?"Terug naar gewone taal":"Toon technische term";
+  });
+});
+
+/* ---------- Kaart met onderdelen ---------- */
+var parts={
+  group:{t:"Group",p:"De club waarvan alle deelnemers dezelfde spelregels afspreken: welke paspoortuitgever iedereen vertrouwt, welke poorten er gebruikt worden en welke Directory er is.",x:"Trust Anchor(s), Group ID, wat het Peer ID bepaalt, minstens één Directory, poorten en TLS-eisen. Lastig te wijzigen, dus liever weinig en brede Groups."},
+  peer:{t:"Peer",p:"Een deelnemende organisatie, bijvoorbeeld een gemeente of leverancier. Een Peer kan afnemer, aanbieder of beide zijn.",x:"Heeft een uniek Peer ID dat uit het certificaat volgt. Een afnemer heeft een Manager en Outway nodig, een aanbieder een Manager en Inway."},
+  manager:{t:"Manager",p:"De administratie en het loket van een organisatie. Hij houdt contracten bij, controleert handtekeningen en geeft toegangsbewijzen (tokens) uit.",x:"Valideert contracten en handtekeningen, stuurt handtekeningen door naar alle Peers op het contract en geeft access tokens uit (OAuth 2.0 client credentials). Draait bij voorkeur los van de Inway."},
+  directory:{t:"Directory",p:"Het telefoonboek en de etalage van de Group. Hier vind je welke API’s er zijn en wie ze aanbiedt.",x:"Is zelf een Manager die de Group heeft aangewezen. Services publiceren en opzoeken, Peers laten zich registreren met announce."},
+  outway:{t:"Outway",p:"De uitgaande tunnelingang bij de afnemer. Jouw applicatie praat gewoon met de Outway. Die regelt token, tunnel en logboek.",x:"Forward proxy: zet de mTLS-verbinding op, voegt het token toe in de header Fsc-Authorization en geeft de respons ongewijzigd terug."},
+  inway:{t:"Inway",p:"De poortwachter bij de aanbieder. Niemand komt erdoor zonder geldig toegangsbewijs.",x:"Reverse proxy: accepteert alleen mTLS van Outways met een certificaat van de Trust Anchor, valideert het token en stuurt door naar de Service. Antwoordt met 401, 403, 404 of 502 bij problemen."},
+  client:{t:"Applicatie",p:"De applicatie van de afnemer die gegevens uit een API nodig heeft. Voor haar voelt het als een gewone API-aanroep.",x:"Praat alleen met de eigen Outway, niet rechtstreeks met de aanbieder."},
+  service:{t:"Service (de API)",p:"De eigenlijke API bij de aanbieder, waar de data zit. FSC regelt de weg ernaartoe.",x:"De beveiliging tussen Inway en Service valt buiten FSC. Controle van de gebruiker gebeurt hier of in een gateway ervoor."},
+  tunnel:{t:"De tunnel",p:"Het stuk tussen de Outway van de afnemer en de Inway van de aanbieder. Alleen hier reist het verzoek over het netwerk tussen de twee organisaties, en niemand kan er meekijken of meepraten zonder paspoort.",x:"Een mTLS-verbinding: beide kanten tonen een X.509-certificaat van de Trust Anchor. Het access token reist mee in de header Fsc-Authorization. De verbinding loopt rechtstreeks van Outway naar Inway, poort 443."},
+  log:{t:"Transaction log",p:"Het logboek. Zowel de afnemer als de aanbieder schrijft per verzoek een regel met hetzelfde nummer, zodat je later kunt nagaan wat er gebeurd is.",x:"Extensie Logging: een Transaction ID in de header Fsc-Transaction-Id koppelt de logrecords van beide organisaties."}
+};
+var detail=$("#detail");
+function selectPart(k){
+  var d=parts[k]; if(!d) return;
+  $$(".hot").forEach(function(h){h.classList.toggle("sel",h.getAttribute("data-k")===k)});
+  detail.innerHTML="<h3>"+esc(d.t)+"</h3><p>"+esc(d.p)+"</p><p class=\"tech\"><strong>Technisch:</strong> "+esc(d.x)+"</p>";
+}
+$$(".hot").forEach(function(h){
+  h.addEventListener("click",function(){selectPart(h.getAttribute("data-k"))});
+  h.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();selectPart(h.getAttribute("data-k"))}});
+});
+
+/* ---------- Flow-spelers ---------- */
+var flows={
+inrichten:{
+  heads:[{id:"a",name:"Manager A",sub:"afnemer",k:"a"},{id:"d",name:"Directory",sub:"Manager van de Group",k:"n"},{id:"b",name:"Manager B",sub:"aanbieder",k:"b"}],
+  intro:"Druk op Volgende om de stappen een voor een te zien. A is de afnemer, B de aanbieder.",
+  outro:"Dit hoeft maar één keer per koppeling. Daarna loopt alles automatisch, tot het contract verloopt of wordt ingetrokken.",
+  steps:[
+   {f:"b",t:"d",l:"announce",title:"De aanbieder meldt zich aan",p:"Organisatie B zegt tegen de Directory: ‘ik doe mee, hier ben ik te bereiken.’",x:"Manager B roept het announce-endpoint van de Directory aan en geeft zijn adres mee."},
+   {f:"a",t:"d",l:"announce",title:"De afnemer meldt zich ook aan",p:"Organisatie A doet hetzelfde. Nu kent de Directory beide partijen.",x:"Dezelfde announce-aanroep, nu door Manager A."},
+   {f:"b",t:"d",l:"publicatiecontract + accept",title:"De aanbieder zet zijn API in de etalage",p:"B maakt een contract met de Directory: ‘deze API bestaat en mag gevonden worden’. B tekent als eerste.",x:"Contract met een ServicePublicationGrant. Manager B voegt zijn accept-handtekening toe."},
+   {f:"d",t:"b",l:"accept: gepubliceerd",r:1,title:"De Directory tekent mee",p:"Zodra de Directory ook tekent, staat de API in de lijst.",x:"De handtekening van de Directory maakt het contract geldig. De Service verschijnt in de listing."},
+   {f:"a",t:"d",l:"Services en Peers opvragen",title:"De afnemer zoekt een API",p:"A bladert door de etalage: welke API’s zijn er en wie biedt ze aan?",x:"Listing van Services en Peers bij de Directory."},
+   {f:"d",t:"a",l:"lijst + Manager-adres",r:1,title:"De Directory antwoordt",p:"A krijgt de lijst, inclusief het adres waar de Manager van B te bereiken is.",x:"Het Manager-adres is nodig om rechtstreeks een contract met B te sluiten."},
+   {f:"a",t:"b",l:"verbindingscontract + accept",title:"De afnemer vraagt toegang",p:"A stuurt B een contract: wie, welke API en hoe lang. A tekent als eerste.",x:"Contract met een ServiceConnectionGrant, rechtstreeks tussen de Managers. De Directory is hierbij niet nodig."},
+   {f:"b",t:"a",l:"accept: contract geldig",r:1,title:"De aanbieder tekent terug",p:"Beide partijen hebben getekend: het contract is geldig. Vanaf nu kan de Outway van A verbinden met de Inway van B.",x:"Geldig tot het verloopt of iemand het intrekt. Een contract met een publicatie-Grant wordt niet gemengd met andere Grants."}
+  ]},
+gebruiken:{
+  heads:[{id:"c",name:"Client",sub:"applicatie",k:"n"},{id:"o",name:"Outway",sub:"afnemer",k:"a"},{id:"m",name:"Manager",sub:"aanbieder",k:"b"},{id:"i",name:"Inway",sub:"aanbieder",k:"b"},{id:"s",name:"Service",sub:"aanbieder",k:"n"}],
+  intro:"Druk op Volgende en volg één verzoek van de applicatie tot de API en terug.",
+  outro:"Aan beide kanten staat nu een logregel met hetzelfde nummer. De afnemer en de aanbieder kunnen dus naast elkaar leggen wat er gebeurd is.",
+  steps:[
+   {f:"c",t:"o",l:"HTTP-verzoek",title:"De applicatie vraagt iets",p:"De applicatie stuurt een gewoon API-verzoek naar de Outway, alsof het een gewone API is.",x:"De client praat alleen met de eigen Outway."},
+   {f:"o",t:"m",l:"vraag token",title:"De Outway vraagt een toegangsbewijs",p:"De Outway vraagt aan de Manager van de aanbieder: ‘mag ik?’",x:"Token-aanvraag via mTLS (OAuth 2.0 client credentials). De Manager controleert of er een geldig contract is en of het certificaat bij de Outway uit dat contract hoort."},
+   {f:"m",t:"o",l:"JWT-token",r:1,title:"De Manager geeft een token",p:"Het token is het toegangsbewijs en is gebaseerd op het contract.",x:"Een JWT, ondertekend door de Manager. De standaard schrijft geen geldigheidsduur of hergebruik voor en laat open welk component het token ophaalt."},
+   {n:"o",l:"logrecord + ID",title:"De Outway schrijft in zijn logboek",p:"Het verzoek krijgt een uniek nummer en de Outway noteert het.",x:"Transaction ID, later meegestuurd in de header Fsc-Transaction-Id."},
+   {f:"o",t:"i",tube:1,l:"verzoek + token",title:"Door de tunnel naar de poortwachter",p:"Het verzoek reist door de beveiligde tunnel, met het token als pas.",x:"mTLS, het token in de header Fsc-Authorization en het Transaction ID in Fsc-Transaction-Id."},
+   {n:"i",l:"valideert token + logrecord",title:"De Inway controleert alles",p:"Echt? Voor mij? Nog geldig? Zo ja, dan schrijft ook de Inway een logregel met hetzelfde nummer.",x:"Token ondertekend door de eigen Peer, gebonden aan het certificaat van de Outway, bekende Service, juist Group ID. Anders 401 of 403."},
+   {f:"i",t:"s",l:"verzoek",title:"De poortwachter laat het door",p:"De Inway stuurt het verzoek door naar de API.",x:"Het token blijft in de header zitten, zodat de Service het zelf ook kan gebruiken."},
+   {f:"s",t:"i",l:"respons",r:1,title:"De API antwoordt",p:"De API stuurt de gevraagde gegevens terug.",x:"Is de Service onbereikbaar, dan antwoordt de Inway met 502."},
+   {f:"i",t:"o",tube:1,l:"respons",r:1,title:"Het antwoord reist terug",p:"De Inway stuurt het antwoord door de tunnel terug.",x:"De respons komt ongewijzigd terug, ook bij fouten uit de Service."},
+   {f:"o",t:"c",l:"respons",r:1,title:"De applicatie heeft haar antwoord",p:"De Outway geeft het antwoord aan de applicatie. Voor haar was het een gewone API-aanroep.",x:"De Outway voegt niets toe en past het antwoord niet aan."}
+  ]},
+gebruikers:{
+  heads:[{id:"ia",name:"Gemeente-IAM",sub:"bron identiteit",k:"n"},{id:"kc",name:"Keycloak",sub:"broker, tokens",k:"a"},{id:"af",name:"Afnemer",sub:"app + Outway",k:"a"},{id:"ab",name:"Aanbieder",sub:"Inway + PEP",k:"b"},{id:"pd",name:"PDP",sub:"beslist",k:"b"}],
+  intro:"Druk op Volgende. De medewerker logt in en doet een verzoek, en de aanbieder beslist of dat mag.",
+  outro:"De aanbieder heeft zowel de organisatie als de persoon gecontroleerd en de beslissing vastgelegd.",
+  steps:[
+   {f:"af",t:"kc",l:"login (OIDC)",title:"De medewerker logt in",p:"De afnemer stuurt de medewerker naar Keycloak om in te loggen.",x:"OpenID Connect-login bij Keycloak."},
+   {f:"kc",t:"ia",l:"authenticeer",title:"Door naar het IAM van de gemeente",p:"Keycloak verwijst door naar het IAM van de gemeente. Daar log je echt in, met MFA.",x:"Federatie: Keycloak is hier broker voor het gemeentelijke IAM."},
+   {f:"ia",t:"kc",l:"identiteit, MFA",r:1,title:"Het IAM bevestigt wie je bent",p:"De gemeente is de bron van de identiteit. Vertrekt een medewerker, dan werkt dat direct door.",x:"Het IAM levert identiteit en basisattributen zoals afdeling, functie en team."},
+   {f:"kc",t:"af",l:"gebruikerstoken",r:1,title:"Keycloak geeft een bewijs",p:"De afnemer krijgt een bewijs van wie je bent.",x:"Gebruikerstoken, kort geldig."},
+   {f:"af",t:"kc",l:"token exchange",title:"Omwisselen voor de aanbieder",p:"De afnemer wisselt dat bewijs om voor een bewijs dat alleen bij deze aanbieder geldt.",x:"OAuth 2.0 Token Exchange (RFC 8693): doelgroep is de aanbieder."},
+   {f:"kc",t:"af",l:"aanbieder-token",r:1,title:"Het bewijs voor de aanbieder",p:"Het nieuwe bewijs werkt nergens anders, dus misbruik elders is niet mogelijk.",x:"Kort geldig, beperkt tot één doelgroep, met het betrouwbaarheidsniveau van de inlog."},
+   {f:"af",t:"ab",l:"verzoek",title:"Het verzoek met twee bewijzen",p:"Het verzoek gaat mee met een bewijs voor de organisatie (FSC) en een voor de persoon.",x:"FSC-token in Fsc-Authorization, gebruikerstoken in de gewone Authorization-header. Dat laatste is een advies en geen onderdeel van FSC."},
+   {n:"ab",l:"controleert beide tokens",title:"De aanbieder controleert beide",p:"De Inway toetst het FSC-token. De Service (of een gateway) controleert het gebruikerstoken.",x:"De Service is hier het Policy Enforcement Point (PEP). De beveiliging tussen Inway en Service valt buiten FSC."},
+   {f:"ab",t:"pd",l:"AuthZEN-vraag",title:"Mag deze persoon dit?",p:"De aanbieder legt de vraag voor aan de beslisser: deze persoon, dit dossier, deze handeling, dit doel.",x:"AuthZEN-aanroep naar het Policy Decision Point."},
+   {n:"pd",l:"beleid + registratie",title:"De beslisser kijkt naar de regels",p:"De PDP toetst het beleid en kijkt in de registratie of er een relatie met het dossier is.",x:"Beleid plus context via een Policy Information Point (PIP). Hier zit de need-to-know."},
+   {f:"pd",t:"ab",l:"permit of deny",r:1,title:"Toestaan of weigeren",p:"Het antwoord is ja of nee. Standaard is het nee.",x:"Deny by default, tijdelijk en met een break-glass-procedure voor noodgevallen."},
+   {n:"ab",l:"filtert respons + logt",title:"Alleen wat nodig is",p:"De aanbieder laat alleen zien wat nodig is en legt de beslissing vast.",x:"Object- en veldniveau filteren. Vastleggen in het Logboek Dataverwerkingen, naast de FSC Transaction Log."},
+   {f:"ab",t:"af",l:"respons",r:1,title:"Het antwoord gaat terug",p:"De afnemer krijgt het gefilterde antwoord.",x:"Via de Inway en Outway, zoals in stap 4."}
+  ]}
+};
+
+function buildPlayer(root,cfg,id){
+  var W=760,n=cfg.heads.length,margin=n===3?150:90,hw=n===3?160:116,y0=146,gap=46;
+  var xs={};
+  cfg.heads.forEach(function(h,i){xs[h.id]=margin+i*(W-2*margin)/(n-1)});
+  var steps=cfg.steps,H=y0+steps.length*gap+10;
+  var s='<svg class="sq" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Sequentiediagram met '+steps.length+' stappen"><defs>'
+   +'<marker id="mk-'+id+'" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="mk" d="M0 0L10 5L0 10z"/></marker>'
+   +'<marker id="mkc-'+id+'" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="mkc" d="M0 0L10 5L0 10z"/></marker></defs>';
+  cfg.heads.forEach(function(h){
+    s+='<line class="lv" x1="'+xs[h.id]+'" y1="96" x2="'+xs[h.id]+'" y2="'+(H-6)+'"/>';
+  });
+  cfg.heads.forEach(function(h){
+    var x=xs[h.id],w=h.k==="b";
+    s+='<rect class="hd '+h.k+'" x="'+(x-hw/2)+'" y="40" width="'+hw+'" height="56" rx="8"/>'
+     +'<text class="nm'+(w?' w':'')+'" x="'+x+'" y="64">'+esc(h.name)+'</text>'
+     +'<text class="sb'+(w?' w':'')+'" x="'+x+'" y="83">'+esc(h.sub)+'</text>';
+  });
+  steps.forEach(function(st,i){
+    var y=y0+i*gap,label=(i+1)+" "+st.l;
+    s+='<g class="st future" data-i="'+i+'">';
+    if(st.n){
+      var cx=xs[st.n],w=Math.max(120,label.length*6.8+28);
+      s+='<rect class="nt" x="'+(cx-w/2)+'" y="'+(y-15)+'" width="'+w+'" height="30" rx="8"/><text class="nl" x="'+cx+'" y="'+(y+4)+'">'+esc(label)+'</text>';
+    }else{
+      var x1=xs[st.f],x2=xs[st.t],d=x2>x1?-3:3;
+      if(st.tube){s+='<rect class="tube" x="'+(Math.min(x1,x2)-8)+'" y="'+(y-19)+'" width="'+(Math.abs(x2-x1)+16)+'" height="38" rx="19"/><text class="tubelb" x="'+((x1+x2)/2)+'" y="'+(y+14)+'">tunnel (mTLS)</text>';}
+      s+='<line class="ar'+(st.r?' r':'')+'" x1="'+x1+'" y1="'+y+'" x2="'+(x2+d)+'" y2="'+y+'" marker-end="url(#mk-'+id+')" data-m="'+id+'"/>'
+       +'<text class="lb" x="'+((x1+x2)/2)+'" y="'+(y-8)+'">'+esc(label)+'</text>';
+    }
+    s+='</g>';
+  });
+  s+='<circle class="dot" r="7" cx="0" cy="0"/></svg>';
+
+  root.innerHTML='<div class="stage"><div class="scroll">'+s+'</div></div>'
+   +'<div class="panel"><div class="ctrl"><button class="btn sec" type="button" data-a="prev">Vorige</button><button class="btn" type="button" data-a="next">Volgende</button><button class="btn sec" type="button" data-a="play">Afspelen</button><button class="btn sec" type="button" data-a="reset">Opnieuw</button></div>'
+   +'<div class="dots" role="group" aria-label="Ga naar stap"></div>'
+   +'<div class="txt" aria-live="polite"><p class="count"></p><h3></h3><p class="plain"></p><p class="tech"></p><div class="outro" hidden></div></div></div>';
+
+  var groups=$$(".st",root),dot=$(".dot",root),panel=$(".panel",root);
+  var count=$(".count",panel),title=$("h3",panel),plain=$(".plain",panel),tech=$(".tech",panel),outro=$(".outro",panel);
+  var bPrev=$('[data-a="prev"]',root),bNext=$('[data-a="next"]',root),bPlay=$('[data-a="play"]',root),bReset=$('[data-a="reset"]',root);
+  var dots=$(".dots",root),cur=-1,timer=null;
+  steps.forEach(function(st,i){
+    var b=document.createElement("button");b.type="button";b.textContent=String(i+1);b.setAttribute("aria-label","Ga naar stap "+(i+1));
+    b.addEventListener("click",function(){stop();go(i,true)});dots.appendChild(b);
+  });
+  function travel(i){
+    var st=steps[i];if(reduce||st.n||!dot.animate)return;
+    var x1=xs[st.f],x2=xs[st.t],y=y0+i*gap;
+    dot.setAttribute("cx",x1);dot.setAttribute("cy",y);dot.style.opacity=1;
+    var a=dot.animate([{transform:"translateX(0px)"},{transform:"translateX("+(x2-x1)+"px)"}],{duration:650,easing:"ease-in-out",fill:"forwards"});
+    a.onfinish=function(){dot.style.opacity=0;a.cancel()};
+  }
+  function go(i,anim){
+    cur=i;
+    groups.forEach(function(g,k){
+      g.classList.remove("future","cur","done");
+      g.classList.add(k>i?"future":(k===i?"cur":"done"));
+      var m=$("line.ar",g);if(m)m.setAttribute("marker-end","url(#"+(k===i?"mkc-":"mk-")+id+")");
+    });
+    $$("button",dots).forEach(function(b,k){b.className=k===i?"cur":(k<i?"done":"");if(k===i)b.setAttribute("aria-current","step");else b.removeAttribute("aria-current")});
+    if(i<0){
+      count.textContent="Klaar om te starten";title.textContent="Stap voor stap";plain.textContent=cfg.intro;tech.hidden=true;outro.hidden=true;
+    }else{
+      var st=steps[i];
+      count.textContent="Stap "+(i+1)+" van "+steps.length;title.textContent=st.title;plain.textContent=st.p;
+      tech.hidden=false;tech.innerHTML="<strong>Technisch:</strong> "+esc(st.x);
+      if(i===steps.length-1){outro.hidden=false;outro.textContent=cfg.outro}else outro.hidden=true;
+      if(anim)travel(i);
+    }
+    bPrev.disabled=i<0;bNext.disabled=i>=steps.length-1;
+  }
+  function stop(){if(timer){clearInterval(timer);timer=null}bPlay.textContent="Afspelen"}
+  function play(){
+    if(timer){stop();return}
+    if(cur>=steps.length-1)go(-1,false);
+    bPlay.textContent="Pauze";
+    go(cur+1,true);
+    timer=setInterval(function(){if(cur>=steps.length-1){stop();return}go(cur+1,true)},3600);
+  }
+  bPrev.addEventListener("click",function(){stop();go(cur-1,false)});
+  bNext.addEventListener("click",function(){stop();go(cur+1,true)});
+  bPlay.addEventListener("click",play);
+  bReset.addEventListener("click",function(){stop();go(-1,false)});
+  go(-1,false);
+}
+$$(".player").forEach(function(p){var k=p.id.replace("pl-","");buildPlayer(p,flows[k],k)});
+
+/* ---------- Simulator ---------- */
+(function(){
+  var s1=$("#s1"),s2=$("#s2"),s3=$("#s3"),l=[$("#l1"),$("#l2"),$("#l3")],u=$("#uitkomst");
+  function upd(){
+    var ok=[s1.checked,s2.checked,s3.checked],stopAt=ok.indexOf(false);
+    l.forEach(function(el,i){
+      var tag=$(".tag",el);
+      if(stopAt===-1||i<stopAt){el.className="lay ok";tag.textContent="Door"}
+      else if(i===stopAt){el.className="lay stop";tag.textContent="Geweigerd"}
+      else{el.className="lay skip";tag.textContent="Niet bereikt"}
+    });
+    var m=[
+      "<strong>Geblokkeerd bij de Inway.</strong> Zonder contract is er geen token en dus geen tunnel. De aanbieder weet niet eens wie de gebruiker is.",
+      "<strong>Geweigerd door de aanbieder.</strong> De organisatie mag wel, maar zonder geldig gebruikerstoken weet de aanbieder niet wie er vraagt.",
+      "<strong>Geweigerd door de PDP.</strong> Organisatie en identiteit zijn in orde, maar er is geen reden om dit dossier te mogen zien. Dit is need-to-know.",
+      "<strong>Toegestaan.</strong> Alle drie de lagen zijn gepasseerd. De beslissing wordt vastgelegd in het Logboek Dataverwerkingen."
+    ];
+    u.innerHTML=m[stopAt===-1?3:stopAt];
+  }
+  [s1,s2,s3].forEach(function(e){e.addEventListener("change",upd)});upd();
+})();
+
+/* ---------- Delegatie ---------- */
+(function(){
+  var modes={
+    verbinden:{
+      an:"Je laat je accountant (Delegatee) namens jou (Delegator) inloggen bij de Belastingdienst (aanbieder). Alle drie moeten akkoord zijn.",
+      pa:[["Delegatee","Verbindt namens de Delegator, bijvoorbeeld een leverancier."],["Delegator","Geeft toestemming, bijvoorbeeld de gemeente."],["Aanbieder","Biedt de API aan."]],
+      ok:"Het contract (DelegatedServiceConnectionGrant) is geldig: de Delegatee mag namens de Delegator de API gebruiken.",
+      tk:"In het token staat dan een act-claim: wie verbindt er namens een ander."
+    },
+    publiceren:{
+      an:"Je laat je makelaar (Delegatee) jouw huis (Delegator) op een verkoopsite zetten. Jij geeft toestemming, de makelaar plaatst en de site (Directory) accepteert.",
+      pa:[["Delegatee","Publiceert de API namens de Delegator."],["Delegator","Geeft toestemming voor de publicatie."],["Directory","Zet de API in de lijst."]],
+      ok:"Het contract (DelegatedServicePublicationGrant) is geldig: de API staat in de Directory namens de Delegator.",
+      tk:"In het token staat dan een pdi-claim: namens wie is de publicatie gedaan."
+    }
+  };
+  var mode="verbinden",signed=[false,false,false];
+  var an=$("#dg-analogie"),pa=$("#parties"),ge=$("#geldig"),tk=$("#dg-token");
+  var bv=$("#dm-verbinden"),bp=$("#dm-publiceren");
+  function render(){
+    var m=modes[mode];an.textContent=m.an;
+    pa.innerHTML="";
+    m.pa.forEach(function(p,i){
+      var d=document.createElement("div");d.className="party"+(signed[i]?" ok":"");
+      d.innerHTML="<h3>"+esc(p[0])+"</h3><p>"+esc(p[1])+"</p><p class=\"stat\">"+(signed[i]?"Getekend":"Nog niet getekend")+"</p>";
+      var b=document.createElement("button");b.type="button";b.className="btn";b.textContent=signed[i]?"Handtekening intrekken":"Tekenen";
+      b.addEventListener("click",function(){signed[i]=!signed[i];render()});
+      d.appendChild(b);pa.appendChild(d);
+    });
+    var all=signed.every(Boolean),cnt=signed.filter(Boolean).length;
+    ge.className="geldig"+(all?" ja":"");
+    ge.textContent=all?m.ok:"Nog niet geldig: "+cnt+" van 3 handtekeningen. Het contract is pas geldig als iedereen heeft getekend.";
+    tk.textContent=all?m.tk:"";
+    bv.setAttribute("aria-pressed",mode==="verbinden"?"true":"false");
+    bp.setAttribute("aria-pressed",mode==="publiceren"?"true":"false");
+  }
+  bv.addEventListener("click",function(){mode="verbinden";signed=[false,false,false];render()});
+  bp.addEventListener("click",function(){mode="publiceren";signed=[false,false,false];render()});
+  $("#dg-reset").addEventListener("click",function(){signed=[false,false,false];render()});
+  render();
+})();
+
+/* ---------- Quiz ---------- */
+(function(){
+  var Q=[
+    {q:"Wat regelt FSC?",o:["Welke organisatie welke API mag aanroepen","Welke medewerker welk dossier mag inzien","Hoe een API eruitziet"],a:0,u:"FSC regelt autorisatie op organisatieniveau. Gebruikers en API-ontwerp vallen erbuiten."},
+    {q:"Welk onderdeel zet bij de afnemer de verbinding op?",o:["De Inway","De Outway","De Directory"],a:1,u:"De Outway is de uitgaande tunnelingang. De Inway staat bij de aanbieder."},
+    {q:"Waar vind je welke API’s er beschikbaar zijn?",o:["In de Directory","In de Transaction log","In de Inway"],a:0,u:"De Directory is het telefoonboek en de etalage van de Group."},
+    {q:"Wat heb je nodig voordat een Outway mag verbinden?",o:["Een geldig, ondertekend contract","Alleen een certificaat","Toestemming van de Directory"],a:0,u:"Zonder geldig contract geeft de Manager geen token uit, en zonder token komt de Outway niet door de Inway."},
+    {q:"Waarom is FSC alleen niet genoeg voor need-to-know?",o:["FSC is te langzaam","FSC kent organisaties en geen gebruikers","FSC versleutelt niet"],a:1,u:"Voor gebruikers en need-to-know komt een aparte laag: identiteit via OIDC en een beslissing van een PDP."},
+    {q:"Wie ondertekenen er bij gedelegeerd verbinden?",o:["Alleen de Delegator","Delegatee en aanbieder","Delegatee, Delegator en aanbieder"],a:2,u:"Alle drie de partijen tekenen, anders is het contract niet geldig."}
+  ];
+  var f=$("#quizform"),sc=$("#qscore"),done=false;
+  Q.forEach(function(it,qi){
+    var fs=document.createElement("fieldset");fs.className="q";
+    var h='<legend>'+(qi+1)+". "+esc(it.q)+"</legend>";
+    it.o.forEach(function(o,oi){h+='<label><input type="radio" name="q'+qi+'" value="'+oi+'">'+esc(o)+"</label>"});
+    h+='<p class="uitleg">'+esc(it.u)+"</p>";
+    fs.innerHTML=h;f.appendChild(fs);
+  });
+  f.addEventListener("submit",function(e){e.preventDefault()});
+  $("#qcheck").addEventListener("click",function(){
+    var score=0,answered=0;
+    $$(".q",f).forEach(function(fs,qi){
+      var sel=$("input:checked",fs),labels=$$("label",fs);
+      labels.forEach(function(l){l.classList.remove("goed","fout")});
+      labels[Q[qi].a].classList.add("goed");
+      if(sel){answered++;if(+sel.value===Q[qi].a)score++;else labels[+sel.value].classList.add("fout")}
+      fs.classList.add("klaar");
+    });
+    var txt=score+" van "+Q.length+" goed. ";
+    if(answered<Q.length)txt+="Je hebt "+(Q.length-answered)+" vraag/vragen overgeslagen. ";
+    txt+=score===Q.length?"Top, je snapt hoe FSC werkt.":(score>=4?"Bijna er. Bekijk de uitleg bij de foute antwoorden.":"Speel de flows hierboven nog eens af en probeer het opnieuw.");
+    sc.textContent=txt;
+  });
+  $("#qreset").addEventListener("click",function(){
+    f.reset();$$(".q",f).forEach(function(fs){fs.classList.remove("klaar");$$("label",fs).forEach(function(l){l.classList.remove("goed","fout")})});sc.textContent="";
+  });
+})();
+
+/* ---------- Navigatie markeren ---------- */
+(function(){
+  var links=$$(".nav a"),secs=links.map(function(a){return $(a.getAttribute("href"))});
+  function onScroll(){
+    var y=window.scrollY+120,cur=0;
+    secs.forEach(function(s,i){if(s&&s.offsetTop<=y)cur=i});
+    links.forEach(function(a,i){a.classList.toggle("act",i===cur)});
+  }
+  window.addEventListener("scroll",onScroll,{passive:true});onScroll();
+})();
+})();
+</script>
+
+</body></html>
